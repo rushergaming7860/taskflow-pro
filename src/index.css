@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #111215;
+  --color-sidebar: #0E0F12;
+  --color-container: #17181D;
+  --color-card: #202127;
+  --color-card-hover: #25262F;
+  --color-border-subtle: #282932;
+  --color-border-active: #383A46;
+
+  --color-bg: #111215;
+  --color-surface: #17181D;
+  --color-surface2: #202127;
+  --color-surface3: #282932;
+  --color-line: #262730;
+  --color-line-subtle: #1D1E24;
+  
+  /* Primary & Accents - Clean & Monochrome/Subtle */
+  --color-accent: #FFFFFF;
+  --color-accent-muted: #E4E4E7;
+  
+  /* Status Colors - Refined, Low Saturation */
+  --color-emerald: #10B981;
+  --color-amber: #F59E0B;
+  --color-violet: #8B5CF6;
+  --color-blue: #3B82F6;
+  --color-red: #EF4444;
+  --color-slate: #94A3B8;
+
+  /* Backward-compatible color aliases with refined shades */
+  --color-neon: #10B981;
+  --color-orange: #F59E0B;
+  --color-purple: #8B5CF6;
+  --color-danger: #EF4444;
+  --color-warn: #F59E0B;
+  --color-info: #3B82F6;
+  --color-sky: #38BDF8;
+
+  --color-text: #F4F4F6;
+  --color-text-secondary: #A1A1AA;
+  --color-muted: #71717A;
+
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Eliminate harsh default browser outlines and white rings on click */
+*:focus,
+*:focus-visible,
+button:focus,
+button:focus-visible,
+div:focus,
+div:focus-visible,
+a:focus,
+a:focus-visible,
+[tabindex]:focus,
+[tabindex]:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Hide default browser up/down number spin arrows */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Electron titlebar drag regions */
+.app-drag-region {
+  -webkit-app-region: drag;
+}
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Custom sleek select dropdown arrow with professional padding */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23A1A1AA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 13px 13px;
+  padding-right: 2.25rem !important;
+  cursor: pointer;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: #111215;
+  color: #F4F4F6;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Widget window uses a transparent canvas (the card / small box supply their
+   own background). The window is bigger than the visible widget, so nothing
+   else may paint a background or a scrollbar. */
+html.widget-mode,
+html.widget-mode body {
+  background: transparent;
+  overflow: hidden;
+}
+
+html.widget-mode body {
+  height: 100%;
+}
+
+/* Expanded card: the shrink/expand motion is a single compositor transform. */
+.widget-shell {
+  will-change: transform;
+  transform-origin: top left;
+}
+
+/* Minimized pill slides in from the screen edge it is docked to. */
+.widget-chip-right {
+  animation: chipInRight 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.widget-chip-left {
+  animation: chipInLeft 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes chipInRight {
+  from { opacity: 0; transform: translateX(22px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes chipInLeft {
+  from { opacity: 0; transform: translateX(-22px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Minimal Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3F3F46;
+}
+
+/* Hide scrollbar while allowing scrolling */
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Clean Surfaces */
+.glass {
+  background: rgba(20, 20, 23, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #26262B;
+}
+
+.glass-strong {
+  background: rgba(20, 20, 23, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid #2A2A30;
+}
+
+/* Subtle clean card container */
+.card-clean {
+  background-color: #141417;
+  border: 1px solid #26262B;
+  border-radius: 14px;
+}
+
+.card-clean:hover {
+  border-color: #383840;
+}
+
+/* Discreet pulse for active timer */
+@keyframes discreet-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.9); }
+}
+.timer-live-dot {
+  animation: discreet-pulse 2s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0.5; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.anim-fade { animation: fadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.anim-scale { animation: scaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.anim-slide-up { animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.anim-slide-right { animation: slideInRight 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* Smooth accordion collapse & expand */
+.accordion-wrapper {
+  display: grid;
+  transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease-out, margin-top 0.24s ease-out;
+}
+.accordion-wrapper.collapsed {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: 0 !important;
+  pointer-events: none;
+}
+.accordion-wrapper.expanded {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Recharts dark tooltip override */
+.recharts-default-tooltip {
+  background-color: #18181B !important;
+  border: 1px solid #27272A !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Editor formatting */
+.editor-area strong { font-weight: 600; }
+.editor-area em { font-style: italic; }
+.editor-area u { text-decoration: underline; }
+.editor-area s { text-decoration: line-through; }
+.editor-area .hl { padding: 1px 4px; border-radius: 4px; }
